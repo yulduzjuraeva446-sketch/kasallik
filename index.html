@@ -15,15 +15,18 @@
             <button class="menu-btn" id="menuBtn">☰</button>
 
             <ul class="nav-links" id="navLinks">
-            <li><a href="login.html">Ro'yxatdan o'tish</a></li>
+            <li><a href="login.html" id="authLink">Ro'yxatdan o'tish</a></li>
+            <li><a href="foydalanish.html">Foydalanish</a></li>
             <li><a href="jamoa.html">Jamoa</a></li>
-            <li><a href="simptom.html">Simptom</a></li>
-            <li><a href="ai.html">AI yordamchi</a></li>
-            <li><a href="#contact">Aloqa</a></li>
+            <li><a href="boglanish.html">Aloqa</a></li>
             <li class="nav-btns">
                 <a href="index.html" class="mini-btn active" onclick="event.preventDefault(); switchLanguage('uz');">UZ</a>
                 <a href="index-ru.html" class="mini-btn" onclick="event.preventDefault(); switchLanguage('ru');">RU</a>
                 <a href="index-eng.html" class="mini-btn" onclick="event.preventDefault(); switchLanguage('en');">EN</a>
+            </li>
+            <li class="user-info" id="userNav" style="display: none; align-items: center; gap: 10px; margin-left: 10px;">
+                <span id="userName" style="font-weight: 600; color: var(--dark);"></span>
+                <button class="logout-btn" onclick="logoutUser()" style="background: var(--danger); color: white; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">Chiqish</button>
             </li>
             </ul>
         </nav>
@@ -78,43 +81,13 @@
         </div>
     </header>
 
-    <section id="contact">
-        <div class="container">
-            <h2 class="section-title">Biz bilan bog'laning</h2>
-            <p class="section-text">
-                Savollaringiz bormi? Bizga xabar yuboring va tez orada javob olasiz.
-            </p>
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <h3>Kontakt ma'lumotlar</h3>
-                    <div class="contact-info-item">
-                        <strong>Email:</strong> support@medai.uz
-                    </div>
-                    <div class="contact-info-item">
-                        <strong>Telefon:</strong> +998 90 123 45 67
-                    </div>
-                    <div class="contact-info-item">
-                        <strong>Manzil:</strong> Termiz, O'zbekiston
-                    </div>
-                </div>
-                <div class="contact-form">
-                    <h3>Xabar yuborish</h3>
-                    <input type="text" id="contactName" placeholder="Ismingiz" />
-                    <input type="email" id="contactEmail" placeholder="Email manzilingiz" />
-                    <textarea id="contactMessage" placeholder="Xabaringiz..."></textarea>
-                    <button class="btn btn-primary full-btn" onclick="sendContact()">Yuborish</button>
-                    <div id="contactResult" class="contact-result"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <footer>
         <div class="container">
             <p>&copy; 2025 MedAI. Barcha huquqlar himoyalangan.</p>
         </div>
     </footer>
 
+  <script src="auth.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI | Умный медицинский помощник</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header id="home" class="header-hero">
+        <div class="container">
+        <nav>
+            <a href="index-ru.html" class="logo"><img src="img/logo.jpg" alt="MedAI"></a>
+
+            <button class="menu-btn" id="menuBtn">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+            <li><a href="login-ru.html">Регистрация</a></li>
+            <li><a href="simptom-ru.html">Симптомы</a></li>
+            <li><a href="ai-ru.html">AI помощник</a></li>
+            <li><a href="boglanish-ru.html">Контакты</a></li>
+            <li class="nav-btns">
+                <a href="boglanish.html" class="mini-btn">UZ</a>
+                <a href="boglanish-ru.html" class="mini-btn active">RU</a>
+                <a href="boglanish-en.html" class="mini-btn">EN</a>
+            </li>
+            </ul>
+        </nav>
+
+        <section id="contact">
+                <div class="container">
+                    <h2 class="section-title">Свяжитесь с нами</h2>
+                    <p class="section-text">
+                        Есть вопросы? Отправьте нам сообщение и получите ответ в ближайшее время.
+                    </p>
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <h3>Контактная информация</h3>
+                            <div class="contact-info-item">
+                                <strong>Email:</strong> support@medai.uz
+                            </div>
+                            <div class="contact-info-item">
+                                <strong>Телефон:</strong> +998 90 123 45 67
+                            </div>
+                            <div class="contact-info-item">
+                                <strong>Адрес:</strong> Термез, Узбекистан
+                            </div>
+                        </div>
+                        <div class="contact-form">
+                            <h3>Отправить сообщение</h3>
+                            <input type="text" id="contactName" placeholder="Ваше имя" />
+                            <textarea id="contactMessage" placeholder="Ваше сообщение..."></textarea>
+                            <button class="btn btn-primary full-btn" onclick="sendContact()">Отправить</button>
+                            <div id="contactResult" class="contact-result"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </header>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 MedAI. Все права защищены.</p>
+        </div>
+    </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

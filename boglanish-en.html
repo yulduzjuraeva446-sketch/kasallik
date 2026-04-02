@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI | Smart Medical Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header id="home" class="header-hero">
+        <div class="container">
+        <nav>
+            <a href="index-en.html" class="logo"><img src="img/logo.jpg" alt="MedAI"></a>
+
+            <button class="menu-btn" id="menuBtn">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+            <li><a href="login-en.html">Sign Up</a></li>
+            <li><a href="simptom-en.html">Symptoms</a></li>
+            <li><a href="ai-en.html">AI Assistant</a></li>
+            <li><a href="boglanish-en.html">Contact</a></li>
+            <li class="nav-btns">
+                <a href="boglanish.html" class="mini-btn">UZ</a>
+                <a href="boglanish-ru.html" class="mini-btn">RU</a>
+                <a href="boglanish-en.html" class="mini-btn active">EN</a>
+            </li>
+            </ul>
+        </nav>
+
+        <section id="contact">
+                <div class="container">
+                    <h2 class="section-title">Contact Us</h2>
+                    <p class="section-text">
+                        Have questions? Send us a message and get a quick response.
+                    </p>
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <h3>Contact Information</h3>
+                            <div class="contact-info-item">
+                                <strong>Email:</strong> support@medai.uz
+                            </div>
+                            <div class="contact-info-item">
+                                <strong>Phone:</strong> +998 90 123 45 67
+                            </div>
+                            <div class="contact-info-item">
+                                <strong>Address:</strong> Termez, Uzbekistan
+                            </div>
+                        </div>
+                        <div class="contact-form">
+                            <h3>Send Message</h3>
+                            <input type="text" id="contactName" placeholder="Your name" />
+                            <textarea id="contactMessage" placeholder="Your message..."></textarea>
+                            <button class="btn btn-primary full-btn" onclick="sendContact()">Send</button>
+                            <div id="contactResult" class="contact-result"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </header>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 MedAI. All rights reserved.</p>
+        </div>
+    </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

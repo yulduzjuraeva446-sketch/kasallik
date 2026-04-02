@@ -20,44 +20,156 @@ function clearCurrentUser() {
   localStorage.removeItem("medai_current_user");
 }
 
+// =========================
+// AUTHENTICATION CHECKS & ROUTE PROTECTION
+// =========================
+
+const PROTECTED_PAGES = ['foydalanish.html', 'simptom.html', 'ai.html'];
+
+function isAuthenticated() {
+  return getCurrentUser() !== null;
+}
+
+function checkAuthAndLoad() {
+  const currentPage = window.location.pathname.split('/').pop();
+  
+  // Check if current page requires authentication
+  if (PROTECTED_PAGES.includes(currentPage)) {
+    if (!isAuthenticated()) {
+      // Redirect to login with return URL
+      const returnUrl = encodeURIComponent(window.location.href);
+      window.location.href = `login.html?redirect=${returnUrl}&message=auth_required`;
+      return false;
+    }
+  }
+  
+  // Update navigation based on auth state
+  updateNavigation();
+  
+  // Load user-specific data if on protected page
+  if (isAuthenticated() && currentPage === 'foydalanish.html') {
+    loadUserInfo();
+  }
+  
+  return true;
+}
+
+function updateNavigation() {
+  const user = getCurrentUser();
+  const userNav = document.getElementById('userNav');
+  const userName = document.getElementById('userName');
+  const usageLinks = document.querySelectorAll('a[href="foydalanish.html"]');
+  
+  if (user) {
+    // User is logged in
+    if (userNav) {
+      userNav.style.display = 'flex';
+      if (userName) {
+        userName.textContent = user.name || user.phone;
+      }
+    }
+    
+    // Show usage links
+    usageLinks.forEach(link => {
+      link.style.display = 'inline-block';
+    });
+  } else {
+    // User is not logged in
+    if (userNav) {
+      userNav.style.display = 'none';
+    }
+  }
+}
+
+function loadUserInfo() {
+  const user = getCurrentUser();
+  if (!user) return;
+  
+  const userName = document.getElementById('userName');
+  if (userName) {
+    userName.textContent = user.name || user.phone;
+  }
+}
+
+function logoutUser() {
+  clearCurrentUser();
+  window.location.href = 'index.html';
+}
+
+// =========================
+// REGISTRATION & LOGIN
+// =========================
+
 function registerUser() {
   const name = document.getElementById("registerName")?.value.trim();
-  const email = document.getElementById("registerEmail")?.value.trim().toLowerCase();
+  const phone = document.getElementById("registerPhone")?.value.trim();
   const password = document.getElementById("registerPassword")?.value.trim();
   const confirmPassword = document.getElementById("registerConfirmPassword")?.value.trim();
   const result = document.getElementById("registerResult");
 
-  if (!name || !email || !password || !confirmPassword) {
+  // Detect language from URL
+  const path = window.location.pathname;
+  let lang = 'uz';
+  if (path.includes('-ru')) lang = 'ru';
+  if (path.includes('-eng')) lang = 'en';
+
+  const messages = {
+    'uz': {
+      fillAllFields: "Iltimos, barcha maydonlarni to'ldiring.",
+      passwordTooShort: "Parol kamida 4 ta belgidan iborat bo'lsin.",
+      passwordsMismatch: "Parollar bir xil emas.",
+      userExists: "Bu telefon raqam bilan foydalanuvchi allaqachon mavjud.",
+      success: "Ro'yxatdan o'tish muvaffaqiyatli. Endi login qiling."
+    },
+    'ru': {
+      fillAllFields: "Пожалуйста, заполните все поля.",
+      passwordTooShort: "Пароль должен содержать минимум 4 символа.",
+      passwordsMismatch: "Пароли не совпадают.",
+      userExists: "Пользователь с этим номером телефона уже существует.",
+      success: "Регистрация успешна. Теперь войдите в систему."
+    },
+    'en': {
+      fillAllFields: "Please fill in all fields.",
+      passwordTooShort: "Password must be at least 4 characters.",
+      passwordsMismatch: "Passwords do not match.",
+      userExists: "A user with this phone number already exists.",
+      success: "Registration successful. Please log in."
+    }
+  };
+
+  const t = messages[lang];
+
+  if (!name || !phone || !password || !confirmPassword) {
     result.style.color = "#ef4444";
-    result.textContent = "Iltimos, barcha maydonlarni to‘ldiring.";
+    result.textContent = t.fillAllFields;
     return;
   }
 
   if (password.length < 4) {
     result.style.color = "#ef4444";
-    result.textContent = "Parol kamida 4 ta belgidan iborat bo‘lsin.";
+    result.textContent = t.passwordTooShort;
     return;
   }
 
   if (password !== confirmPassword) {
     result.style.color = "#ef4444";
-    result.textContent = "Parollar bir xil emas.";
+    result.textContent = t.passwordsMismatch;
     return;
   }
 
   const users = getUsers();
-  const userExists = users.some(user => user.email === email);
+  const userExists = users.some(user => user.phone === phone);
 
   if (userExists) {
     result.style.color = "#ef4444";
-    result.textContent = "Bu email bilan foydalanuvchi allaqachon mavjud.";
+    result.textContent = t.userExists;
     return;
   }
 
   const newUser = {
     id: Date.now(),
     name,
-    email,
+    phone,
     password
   };
 
@@ -65,67 +177,120 @@ function registerUser() {
   saveUsers(users);
 
   result.style.color = "#10b981";
-  result.textContent = "Ro‘yxatdan o‘tish muvaffaqiyatli. Endi login qiling.";
+  result.textContent = t.success;
 
+  // Redirect to appropriate login page
+  const loginPage = lang === 'ru' ? 'login-ru.html' : lang === 'en' ? 'login-eng.html' : 'login.html';
   setTimeout(() => {
-    window.location.href = "login.html";
+    window.location.href = loginPage;
   }, 1200);
 }
 
 function loginUser() {
-  const email = document.getElementById("loginEmail")?.value.trim().toLowerCase();
+  const phone = document.getElementById("loginPhone")?.value.trim();
   const password = document.getElementById("loginPassword")?.value.trim();
   const result = document.getElementById("loginResult");
 
-  if (!email || !password) {
+  // Detect language from URL
+  const path = window.location.pathname;
+  let lang = 'uz';
+  if (path.includes('-ru')) lang = 'ru';
+  if (path.includes('-eng')) lang = 'en';
+
+  const messages = {
+    'uz': {
+      emptyFields: "Telefon raqami va parolni kiriting.",
+      invalidCredentials: "Telefon raqami yoki parol noto'g'ri.",
+      success: "Kirish muvaffaqiyatli."
+    },
+    'ru': {
+      emptyFields: "Введите номер телефона и пароль.",
+      invalidCredentials: "Неверный номер телефона или пароль.",
+      success: "Вход выполнен успешно."
+    },
+    'en': {
+      emptyFields: "Please enter phone number and password.",
+      invalidCredentials: "Invalid phone number or password.",
+      success: "Login successful."
+    }
+  };
+
+  const t = messages[lang];
+
+  if (!phone || !password) {
     result.style.color = "#ef4444";
-    result.textContent = "Email va parolni kiriting.";
+    result.textContent = t.emptyFields;
     return;
   }
 
   const users = getUsers();
-  const foundUser = users.find(user => user.email === email && user.password === password);
+  const foundUser = users.find(user => user.phone === phone && user.password === password);
 
   if (!foundUser) {
     result.style.color = "#ef4444";
-    result.textContent = "Email yoki parol noto‘g‘ri.";
+    result.textContent = t.invalidCredentials;
     return;
   }
 
   setCurrentUser(foundUser);
 
   result.style.color = "#10b981";
-  result.textContent = "Kirish muvaffaqiyatli.";
+  result.textContent = t.success;
+
+  // Check if there's a redirect URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const redirectUrl = urlParams.get('redirect');
 
   setTimeout(() => {
-    window.location.href = "dashboard.html";
+    if (redirectUrl) {
+      window.location.href = decodeURIComponent(redirectUrl);
+    } else {
+      window.location.href = "foydalanish.html";
+    }
   }, 900);
 }
 
-function logoutUser() {
-  clearCurrentUser();
-  window.location.href = "login.html";
-}
+// =========================
+// LOGIN PAGE MESSAGE HANDLING
+// =========================
 
-function loadDashboard() {
-  const currentUser = getCurrentUser();
+function showLoginMessage() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const message = urlParams.get('message');
+  
+  // Detect language from URL
+  const path = window.location.pathname;
+  let lang = 'uz';
+  if (path.includes('-ru')) lang = 'ru';
+  if (path.includes('-eng')) lang = 'en';
 
-  if (!currentUser) {
-    window.location.href = "login.html";
-    return;
+  const messages = {
+    'uz': "Iltimos, MedAI xizmatlaridan foydalanish uchun avval tizimga kiring.",
+    'ru': "Пожалуйста, войдите в систему для доступа к сервисам MedAI.",
+    'en': "Please log in to access MedAI services."
+  };
+  
+  if (message === 'auth_required') {
+    const result = document.getElementById("loginResult");
+    if (result) {
+      result.style.color = "#f59e0b";
+      result.textContent = messages[lang];
+    }
   }
-
-  const userName = document.getElementById("userName");
-  const profileName = document.getElementById("profileName");
-  const profileEmail = document.getElementById("profileEmail");
-
-  if (userName) userName.textContent = currentUser.name;
-  if (profileName) profileName.textContent = currentUser.name;
-  if (profileEmail) profileEmail.textContent = currentUser.email;
 }
+
+// =========================
+// EVENT LISTENERS
+// =========================
 
 document.addEventListener("DOMContentLoaded", () => {
-  if (window.location.pathname.includes("dashboard.html")) {
-    loadDashboard();
+  const currentPage = window.location.pathname;
+  
+  // Check auth on all pages
+  checkAuthAndLoad();
+  
+  // Show login message if redirected
+  if (currentPage.includes("login.html")) {
+    showLoginMessage();
   }
 });

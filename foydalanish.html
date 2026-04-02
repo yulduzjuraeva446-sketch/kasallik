@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI | Foydalanish</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .usage-section {
+      padding: 40px 0;
+    }
+    .usage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .usage-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .usage-card:hover {
+      transform: translateY(-5px);
+    }
+    .usage-card h3 {
+      color: var(--dark);
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+    .usage-card p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .usage-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--dark);
+    }
+    .logout-btn {
+      background: var(--danger);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+    @media (max-width: 768px) {
+      .usage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+    <header id="home" class="header-hero">
+        <div class="container">
+        <nav>
+            <a href="index.html" class="logo"><img src="img/logo.jpg" alt="MedAI"></a>
+
+            <button class="menu-btn" id="menuBtn">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Bosh sahifa</a></li>
+            <li><a href="foydalanish.html" class="active">Foydalanish</a></li>
+            <li><a href="jamoa.html">Jamoa</a></li>
+            <li><a href="boglanish.html">Aloqa</a></li>
+            <li class="nav-btns">
+                <a href="index.html" class="mini-btn active">UZ</a>
+                <a href="index-ru.html" class="mini-btn">RU</a>
+                <a href="index-eng.html" class="mini-btn">EN</a>
+            </li>
+            <li class="user-info" id="userNav" style="display: none;">
+                <span id="userName"></span>
+                <button class="logout-btn" onclick="logoutUser()">Chiqish</button>
+            </li>
+            </ul>
+        </nav>
+
+        <div class="usage-section">
+            <h1 class="section-title">Foydalanish</h1>
+            <p class="section-text">
+                MedAI xizmatlaridan foydalanish uchun quyidagi imkoniyatlardan birini tanlang.
+            </p>
+
+            <div class="usage-grid">
+                <div class="usage-card">
+                    <div class="usage-icon">🤖</div>
+                    <h3>MedAI Bot</h3>
+                    <p>Telegram orqali AI yordamchidan foydalaning. Tez va qulay tibbiy maslahat.</p>
+                    <a href="https://t.me/hMed_AI_bot" target="_blank" class="btn btn-primary">Botga o'tish</a>
+                </div>
+
+                <div class="usage-card">
+                    <div class="usage-icon">🔍</div>
+                    <h3>Simptom Tekshiruvi</h3>
+                    <p>Simptomlaringizni kiritib, dastlabki tahlil va tavsiyalar oling.</p>
+                    <a href="simptom.html" class="btn btn-primary">Tekshirish</a>
+                </div>
+            </div>
+        </div>
+        </div>
+    </header>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 MedAI. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    // Check authentication on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      checkAuthAndLoad();
+    });
+  </script>
+</body>
+</html>

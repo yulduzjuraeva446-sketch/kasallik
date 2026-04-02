@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI | Aqlli tibbiy yordamchi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header id="home" class="header-hero">
+        <div class="container">
+        <nav>
+            <a href="index.html" class="logo"><img src="img/logo.jpg" alt="MedAI"></a>
+
+            <button class="menu-btn" id="menuBtn">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+            <li><a href="login.html">Ro'yxatdan o'tish</a></li>
+            <li><a href="jamoa.html">Jamoa</a></li>
+            <li><a href="simptom.html">Simptom</a></li>
+            <li><a href="ai.html">AI yordamchi</a></li>
+            <li><a href="boglanish.html">Aloqa</a></li>
+            <li class="nav-btns">
+                <a href="boglanish.html" class="mini-btn active">UZ</a>
+                <a href="boglanish-ru.html" class="mini-btn">RU</a>
+                <a href="boglanish-en.html" class="mini-btn">EN</a>
+            </li>
+            </ul>
+        </nav>
+
+        <section id="contact">
+                <div class="container">
+                    <h2 class="section-title">Biz bilan bog'laning</h2>
+                    <p class="section-text">
+                        Savollaringiz bormi? Bizga xabar yuboring va tez orada javob olasiz.
+                    </p>
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <h3>Kontakt ma'lumotlar</h3>
+                            <div class="contact-info-item">
+                                <strong>Email:</strong> support@medai.uz
+                            </div>
+                            <div class="contact-info-item">
+                                <strong>Telefon:</strong> +998 90 123 45 67
+                            </div>
+                            <div class="contact-info-item">
+                                <strong>Manzil:</strong> Termiz, O'zbekiston
+                            </div>
+                        </div>
+                        <div class="contact-form">
+                            <h3>Xabar yuborish</h3>
+                            <input type="text" id="contactName" placeholder="Ismingiz" />
+                            <textarea id="contactMessage" placeholder="Xabaringiz..."></textarea>
+                            <button class="btn btn-primary full-btn" onclick="sendContact()">Yuborish</button>
+                            <div id="contactResult" class="contact-result"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </header>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 MedAI. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

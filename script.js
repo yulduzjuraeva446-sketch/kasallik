@@ -107,11 +107,13 @@ async function checkSymptoms() {
     const symptomsInput = document.getElementById('symptoms');
     const ageInput = document.getElementById('ageInput');
     const durationInput = document.getElementById('durationInput');
+    const genderInput = document.getElementById('genderInput');
     const resultBox = document.getElementById('resultBox');
     
     const symptoms = symptomsInput.value.trim();
     const age = ageInput ? parseInt(ageInput.value) : null;
     const duration = durationInput ? durationInput.value : '';
+    const gender = genderInput ? genderInput.value : '';
     const language = detectLanguage();
     
     if (!symptoms) {
@@ -142,6 +144,7 @@ async function checkSymptoms() {
                 symptoms: symptoms,
                 age: age || null,
                 duration: duration || null,
+                gender: gender || null,
                 language: language
             })
         });
@@ -259,7 +262,6 @@ document.addEventListener('DOMContentLoaded', function() {
  */
 function sendContact() {
     const name = document.getElementById('contactName').value.trim();
-    const email = document.getElementById('contactEmail').value.trim();
     const message = document.getElementById('contactMessage').value.trim();
     const resultDiv = document.getElementById('contactResult');
     
@@ -282,7 +284,7 @@ function sendContact() {
     
     const t = texts[lang] || texts['en'];
     
-    if (!name || !email || !message) {
+    if (!name || !message) {
         resultDiv.textContent = t.error;
         resultDiv.style.color = '#ef4444';
         return;
@@ -294,6 +296,5 @@ function sendContact() {
     
     // Clear form
     document.getElementById('contactName').value = '';
-    document.getElementById('contactEmail').value = '';
     document.getElementById('contactMessage').value = '';
 }
