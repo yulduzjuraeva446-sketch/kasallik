@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI | Aqlli tibbiy yordamchi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header id="home" class="header-hero">
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo"><img src="img/logo.jpg" alt="MedAI"></a>
+
+                <button class="menu-btn" id="menuBtn">☰</button>
+
+                <ul class="nav-links" id="navLinks">
+                <li><a href="login.html">Ro'yxatdan o'tish</a></li>
+                <li><a href="jamoa.html">Jamoa</a></li>
+                <li><a href="simptom.html">Simptom</a></li>
+                <li><a href="ai.html">AI yordamchi</a></li>
+                <li><a href="index.html#contact">Aloqa</a></li>
+                <li class="nav-btns">
+                    <a href="index.html" class="mini-btn active" onclick="event.preventDefault(); switchLanguage('uz');">UZ</a>
+                    <a href="index-ru.html" class="mini-btn" onclick="event.preventDefault(); switchLanguage('ru');">RU</a>
+                    <a href="index-eng.html" class="mini-btn" onclick="event.preventDefault(); switchLanguage('en');">EN</a>
+                </li>
+                </ul>
+            </nav>
+        </div>
+
+        <section id="checker">
+            <div class="container">
+                <h2 class="section-title">Simptom tekshirish bo‘limi</h2>
+                <p class="section-text">
+                    Bu yerda foydalanuvchi o‘z simptomlarini, rasm yoki faylini yuborishi mumkin.
+                    Hozircha bu demo ko‘rinishida ishlaydi.
+                </p>
+
+                <div class="checker">
+                    <div class="panel">
+                    <h3>Simptomlarni kiriting</h3>
+                    <p>Masalan: isitma, yo‘tal, bosh og‘rig‘i, holsizlik</p>
+
+                    <textarea id="symptoms" placeholder="Simptomlarni shu yerga yozing..."></textarea>
+
+                    <div class="extra-grid">
+                        <div>
+                            <label for="ageInput" class="upload-label">Yosh</label>
+                            <input type="number" id="ageInput" placeholder="Masalan: 21" min="1" max="120" />
+                        </div>
+
+                        <div>
+                            <label for="durationInput" class="upload-label">Davomiyligi</label>
+                            <select id="durationInput">
+                                <option value="">Tanlang</option>
+                                <option value="1 kun">1 kun</option>
+                                <option value="2-3 kun">2-3 kun</option>
+                                <option value="1 hafta">1 hafta</option>
+                                <option value="uzoq davom etmoqda">Uzoq davom etmoqda</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="imagePreviewBox"></div>
+
+                    <label for="symptomFile" class="upload-label">Fayl yuklash</label>
+                    <input type="file" id="symptomFile" accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png" />
+
+                    <div id="filePreviewBox"></div>
+                        <button class="btn btn-primary full-btn" onclick="checkSymptoms()">Tahlil qilish</button>
+                        <div class="warning">
+                            Diqqat: bu natija professional tashxis emas. Aniq tibbiy maslahat uchun shifokorga murojaat qiling.
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Dastlabki natija</h3>
+                        <div class="result-box" id="resultBox">
+                            Natija shu yerda chiqadi...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </header>
+
+    
+
+  <script src="script.js"></script>
+</body>
+</html>

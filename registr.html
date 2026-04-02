@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI | Register</title>
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <a href="index.html" class="brand" style="text-decoration: none; display: block; margin-bottom: 20px;">Med<span>AI</span></a>
+      <h1>Ro‘yxatdan o‘tish</h1>
+      <p class="subtitle">Yangi hisob yarating</p>
+
+      <input type="text" id="registerName" placeholder="Ismingiz" />
+      <input type="tel" id="registerPhone" placeholder="Telefon raqamingiz" />
+      <input type="password" id="registerPassword" placeholder="Parol" />
+      <input type="password" id="registerConfirmPassword" placeholder="Parolni tasdiqlang" />
+
+      <button class="auth-btn" onclick="registerUser()">Ro‘yxatdan o‘tish</button>
+
+      <div id="registerResult" class="auth-result"></div>
+
+      <p class="auth-link">
+        Hisobingiz bormi? <a href="login.html">Kirish</a>
+      </p>
+      <p class="auth-link">
+        <a href="index.html">← Bosh sahifaga qaytish</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

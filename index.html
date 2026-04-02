@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI | Aqlli tibbiy yordamchi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header id="home" class="header-hero">
+        <div class="container">
+        <nav>
+            <a href="index.html" class="logo"><img src="img/logo.jpg" alt="MedAI"></a>
+
+            <button class="menu-btn" id="menuBtn">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+            <li><a href="login.html">Ro'yxatdan o'tish</a></li>
+            <li><a href="jamoa.html">Jamoa</a></li>
+            <li><a href="simptom.html">Simptom</a></li>
+            <li><a href="ai.html">AI yordamchi</a></li>
+            <li><a href="#contact">Aloqa</a></li>
+            <li class="nav-btns">
+                <a href="index.html" class="mini-btn active" onclick="event.preventDefault(); switchLanguage('uz');">UZ</a>
+                <a href="index-ru.html" class="mini-btn" onclick="event.preventDefault(); switchLanguage('ru');">RU</a>
+                <a href="index-eng.html" class="mini-btn" onclick="event.preventDefault(); switchLanguage('en');">EN</a>
+            </li>
+            </ul>
+        </nav>
+
+        <div class="hero">
+            <div class="hero-left">
+            <span class="hero-badge">Tibbiyot + Sun’iy intellekt</span>
+            <h1>Sog‘ligingiz uchun <span>aqlli tibbiy yordamchi</span></h1>
+            <p>
+                MedAI foydalanuvchilarga simptomlarni yozish, rasm va fayl yuklash,
+                dastlabki umumiy tavsiyalar olish, ma’lumotlarni saqlash va AI yordamchi
+                orqali qulay aloqa qilish imkonini beruvchi zamonaviy platformadir.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="login.html" class="btn btn-primary">Boshlash</a>
+                <a href="ai.html" class="btn btn-outline">AI bilan suhbat</a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <strong>24/7</strong>
+                    <span>Raqamli yordam</span>
+                </div>
+                <div class="stat-card">
+                    <strong>Smart</strong>
+                    <span>Simptom tahlili</span>
+                </div>
+                <div class="stat-card">
+                    <strong>Fast</strong>
+                    <span>Tezkor interfeys</span>
+                </div>
+            </div>
+            </div>
+
+            <div class="hero-card">
+            <div class="status-box">
+                <strong>Holat:</strong> Platforma test rejimida ishlamoqda.
+            </div>
+
+            <h3>Sayt ichidagi imkoniyatlar</h3>
+            <ul>
+                <li>✅ Simptomlarni kiritish</li>
+                <li>✅ Rasm va fayl yuklash</li>
+                <li>✅ Dastlabki tavsiya olish</li>
+                <li>✅ AI yordamchi oynasi</li>
+                <li>✅ Foydali tibbiy maqolalar</li>
+                <li>✅ Shifokor bilan bog'lanish formasi</li>
+            </ul>
+            </div>
+        </div>
+        </div>
+    </header>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Biz bilan bog'laning</h2>
+            <p class="section-text">
+                Savollaringiz bormi? Bizga xabar yuboring va tez orada javob olasiz.
+            </p>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Kontakt ma'lumotlar</h3>
+                    <div class="contact-info-item">
+                        <strong>Email:</strong> support@medai.uz
+                    </div>
+                    <div class="contact-info-item">
+                        <strong>Telefon:</strong> +998 90 123 45 67
+                    </div>
+                    <div class="contact-info-item">
+                        <strong>Manzil:</strong> Termiz, O'zbekiston
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Xabar yuborish</h3>
+                    <input type="text" id="contactName" placeholder="Ismingiz" />
+                    <input type="email" id="contactEmail" placeholder="Email manzilingiz" />
+                    <textarea id="contactMessage" placeholder="Xabaringiz..."></textarea>
+                    <button class="btn btn-primary full-btn" onclick="sendContact()">Yuborish</button>
+                    <div id="contactResult" class="contact-result"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 MedAI. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

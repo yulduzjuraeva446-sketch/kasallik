@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI | Умный медицинский помощник</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header id="home" class="header-hero">
+        <div class="container">
+            <nav>
+                <a href="index-ru.html" class="logo"><img src="img/logo.jpg" alt="MedAI"></a>
+
+                <button class="menu-btn" id="menuBtn">☰</button>
+
+                <ul class="nav-links" id="navLinks">
+                <li><a href="login-ru.html">Регистрация</a></li>
+                <li><a href="jamoa-ru.html">Команда</a></li>
+                <li><a href="simptom-ru.html">Симптомы</a></li>
+                <li><a href="ai-ru.html">AI помощник</a></li>
+                <li><a href="#contact">Контакты</a></li>
+                <li class="nav-btns">
+                    <a href="index-ru.html" class="mini-btn active">RU</a>
+                    <a href="index.html" class="mini-btn">UZ</a>
+                    <a href="index-eng.html" class="mini-btn">EN</a>
+                </li>
+                </ul>
+            </nav>
+
+        <div class="hero">
+            <div class="hero-left">
+                <span class="hero-badge">Медицина + Искусственный интеллект</span>
+                <h1>Для вашего здоровья <span>умный медицинский помощник</span></h1>
+                <p>
+                    MedAI — это современная платформа, которая позволяет пользователям
+                    вводить симптомы, загружать изображения и файлы, получать первичные
+                    общие рекомендации, сохранять данные и удобно общаться через AI помощника.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="login-ru.html" class="btn btn-primary">Начать</a>
+                    <a href="ai-ru.html" class="btn btn-outline">Чат с AI</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <strong>24/7</strong>
+                        <span>Цифровая помощь</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>Smart</strong>
+                        <span>Анализ симптомов</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>Fast</strong>
+                        <span>Быстрый интерфейс</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="status-box">
+                    <strong>Статус:</strong> Платформа работает в тестовом режиме.
+                </div>
+                <h3>Возможности сайта</h3>
+                <ul>
+                    <li>✅ Ввод симптомов</li>
+                    <li>✅ Загрузка изображений и файлов</li>
+                    <li>✅ Получение первичной рекомендации</li>
+                    <li>✅ Окно AI помощника</li>
+                    <li>✅ Полезные медицинские статьи</li>
+                    <li>✅ Форма связи с врачом</li>
+                </ul>
+            </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <p class="section-text">
+                Есть вопросы? Отправьте нам сообщение и мы ответим вам в ближайшее время.
+            </p>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Контактная информация</h3>
+                    <div class="contact-info-item">
+                        <strong>Email:</strong> support@medai.uz
+                    </div>
+                    <div class="contact-info-item">
+                        <strong>Телефон:</strong> +998 90 123 45 67
+                    </div>
+                    <div class="contact-info-item">
+                        <strong>Адрес:</strong> Термез, Узбекистан
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Отправить сообщение</h3>
+                    <input type="text" id="contactName" placeholder="Ваше имя" />
+                    <input type="email" id="contactEmail" placeholder="Ваш email" />
+                    <textarea id="contactMessage" placeholder="Ваше сообщение..."></textarea>
+                    <button class="btn btn-primary full-btn" onclick="sendContact()">Отправить</button>
+                    <div id="contactResult" class="contact-result"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 MedAI. Все права защищены.</p>
+        </div>
+    </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

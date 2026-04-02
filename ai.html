@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI | Aqlli tibbiy yordamchi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header id="home" class="header-hero">
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo"><img src="img/logo.jpg" alt="MedAI"></a>
+
+                <button class="menu-btn" id="menuBtn">☰</button>
+
+                <ul class="nav-links" id="navLinks">
+                <li><a href="login.html">Ro'yxatdan o'tish</a></li>
+                <li><a href="jamoa.html">Jamoa</a></li>
+                <li><a href="simptom.html">Simptom</a></li>
+                <li><a href="ai.html">AI yordamchi</a></li>
+                <li><a href="index.html#kontakt">Aloqa</a></li>
+                <li class="nav-btns">
+                    <a href="index.html" class="mini-btn active" onclick="event.preventDefault(); switchLanguage('uz');">UZ</a>
+                    <a href="index-ru.html" class="mini-btn" onclick="event.preventDefault(); switchLanguage('ru');">RU</a>
+                    <a href="index-eng.html" class="mini-btn" onclick="event.preventDefault(); switchLanguage('en');">EN</a>
+                </li>
+                </ul>
+            </nav>
+        </div>
+
+        <section id="assistant">
+            <div class="container">
+                <h2 class="section-title">AI yordamchi</h2>
+                <p class="section-text">
+                    Bu yerda foydalanuvchi matn yozishi va rasm yuborishi mumkin.
+                </p>
+
+                <div class="chat-box">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot">Salom, men MedAI yordamchisiman. Sizga qanday yordam bera olaman?</div>
+                    </div>
+
+                    <div class="chat-actions">
+                        <input type="text" id="chatInput" placeholder="Savolingizni yozing..." />
+                        <input type="file" id="chatImageInput" accept="image/*" />
+                        <button class="btn btn-primary" onclick="sendMessage()">Yuborish</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </header>
+
+  <script src="script.js"></script>
+</body>
+</html>

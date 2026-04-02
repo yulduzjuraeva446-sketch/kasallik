@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI | Register</title>
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <a href="index-eng.html" class="brand" style="text-decoration: none; display: block; margin-bottom: 20px;">Med<span>AI</span></a>
+      <h1>Register</h1>
+      <p class="subtitle">Create a new account</p>
+
+      <input type="text" id="registerName" placeholder="Your name" />
+      <input type="tel" id="registerPhone" placeholder="Your phone number" />
+      <input type="password" id="registerPassword" placeholder="Password" />
+      <input type="password" id="registerConfirmPassword" placeholder="Confirm password" />
+
+      <button class="auth-btn" onclick="registerUser()">Register</button>
+
+      <div id="registerResult" class="auth-result"></div>
+
+      <p class="auth-link">
+        Already have an account? <a href="login-eng.html">Login</a>
+      </p>
+      <p class="auth-link">
+        <a href="index-eng.html">← Back to home page</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

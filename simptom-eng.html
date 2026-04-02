@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI | Smart Medical Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header id="home" class="header-hero">
+        <div class="container">
+            <nav>
+                <a href="index-eng.html" class="logo"><img src="img/logo.jpg" alt="MedAI"></a>
+
+                <button class="menu-btn" id="menuBtn">☰</button>
+
+                <ul class="nav-links" id="navLinks">
+                <li><a href="login-eng.html">Register</a></li>
+                <li><a href="jamoa-eng.html">Team</a></li>
+                <li><a href="ai-eng.html">AI Assistant</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li class="nav-btns">
+                    <a href="index-eng.html" class="mini-btn active" onclick="event.preventDefault(); switchLanguage('en');">EN</a>
+                    <a href="index.html" class="mini-btn" onclick="event.preventDefault(); switchLanguage('uz');">UZ</a>
+                    <a href="index-ru.html" class="mini-btn" onclick="event.preventDefault(); switchLanguage('ru');">RU</a>
+                </li>
+                </ul>
+            </nav>
+        </div>
+
+        <section id="checker">
+            <div class="container">
+                <h2 class="section-title">Symptom Checking Section</h2>
+                <p class="section-text">
+                    Here, users can send their symptoms, images, or files.
+                    For now, this works in demo mode.
+                </p>
+
+                <div class="checker">
+                    <div class="panel">
+                    <h3>Enter Your Symptoms</h3>
+                    <p>For example: fever, cough, headache, weakness</p>
+
+                    <textarea id="symptoms" placeholder="Write your symptoms here..."></textarea>
+
+                    <div class="extra-grid">
+                        <div>
+                            <label for="ageInput" class="upload-label">Age</label>
+                            <input type="number" id="ageInput" placeholder="For example: 21" min="1" max="120" />
+                        </div>
+
+                        <div>
+                            <label for="durationInput" class="upload-label">Duration</label>
+                            <select id="durationInput">
+                                <option value="">Select</option>
+                                <option value="1 kun">1 day</option>
+                                <option value="2-3 kun">2–3 days</option>
+                                <option value="1 hafta">1 week</option>
+                                <option value="uzoq davom etmoqda">Ongoing for a long time</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="imagePreviewBox"></div>
+
+                    <label for="symptomFile" class="upload-label">Upload File</label>
+                    <input type="file" id="symptomFile" accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png" />
+
+                    <div id="filePreviewBox"></div>
+                        <button class="btn btn-primary full-btn" onclick="checkSymptoms()">Analyze</button>
+                        <div class="warning">
+                            Warning: this result is not a professional diagnosis. For accurate medical advice, please consult a doctor.
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Initial Result</h3>
+                        <div class="result-box" id="resultBox">
+                            The result will appear here...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </header>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI | Умный медицинский помощник</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header id="home" class="header-hero">
+        <div class="container">
+            <nav>
+                <a href="index-ru.html" class="logo"><img src="img/logo.jpg" alt="MedAI"></a>
+
+                <button class="menu-btn" id="menuBtn">☰</button>
+
+                <ul class="nav-links" id="navLinks">
+                <li><a href="login-ru.html">Регистрация</a></li>
+                <li><a href="jamoa-ru.html">Команда</a></li>
+                <li><a href="simptom-ru.html">Симптомы</a></li>
+                <li><a href="ai-ru.html">AI помощник</a></li>
+                <li><a href="#contact">Контакты</a></li>
+                <li class="nav-btns">
+                    <a href="index-ru.html" class="mini-btn active" onclick="event.preventDefault(); switchLanguage('ru');">RU</a>
+                    <a href="index.html" class="mini-btn" onclick="event.preventDefault(); switchLanguage('uz');">UZ</a>
+                    <a href="index-eng.html" class="mini-btn" onclick="event.preventDefault(); switchLanguage('en');">EN</a>
+                </li>
+                </ul>
+            </nav>
+        </div>
+
+        <section id="checker">
+            <div class="container">
+                <h2 class="section-title">Раздел проверки симптомов</h2>
+                <p class="section-text">
+                    Здесь пользователь может отправить свои симптомы, изображения или файлы.
+                    Пока этот раздел работает в демо-режиме.
+                </p>
+
+                <div class="checker">
+                    <div class="panel">
+                    <h3>Введите ваши симптомы</h3>
+                    <p>Например: температура, кашель, головная боль, слабость</p>
+
+                    <textarea id="symptoms" placeholder="Введите свои симптомы здесь..."></textarea>
+
+                    <div class="extra-grid">
+                        <div>
+                            <label for="ageInput" class="upload-label">Возраст</label>
+                            <input type="number" id="ageInput" placeholder="Например: 21" min="1" max="120" />
+                        </div>
+
+                        <div>
+                            <label for="durationInput" class="upload-label">Продолжительность</label>
+                            <select id="durationInput">
+                                <option value="">Выберите</option>
+                                <option value="1 kun">1 день</option>
+                                <option value="2-3 kun">2–3 дня</option>
+                                <option value="1 hafta">1 неделя</option>
+                                <option value="uzoq davom etmoqda">Продолжается долго</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="imagePreviewBox"></div>
+
+                    <label for="symptomFile" class="upload-label">Загрузить файл</label>
+                    <input type="file" id="symptomFile" accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png" />
+
+                    <div id="filePreviewBox"></div>
+                        <button class="btn btn-primary full-btn" onclick="checkSymptoms()">Анализировать</button>
+                        <div class="warning">
+                            Внимание: этот результат не является профессиональным диагнозом. Для получения точной медицинской консультации обратитесь к врачу.
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Предварительный результат</h3>
+                        <div class="result-box" id="resultBox">
+                            Результат появится здесь...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </header>
+
+  <script src="script.js"></script>
+</body>
+</html>

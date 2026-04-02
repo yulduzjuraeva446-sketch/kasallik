@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI | Smart Medical Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header id="home" class="header-hero">
+        <div class="container">
+        <nav>
+            <a href="index-eng.html" class="logo"><img src="img/logo.jpg" alt="MedAI"></a>
+
+            <button class="menu-btn" id="menuBtn">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+            <li><a href="login-eng.html">Register</a></li>
+            <li><a href="jamoa-eng.html">Team</a></li>
+            <li><a href="simptom-eng.html">Symptoms</a></li>
+            <li><a href="ai-eng.html">AI Assistant</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li class="nav-btns">
+                <a href="index-eng.html" class="mini-btn active" onclick="event.preventDefault(); switchLanguage('en');">EN</a>
+                <a href="index.html" class="mini-btn" onclick="event.preventDefault(); switchLanguage('uz');">UZ</a>
+                <a href="index-ru.html" class="mini-btn" onclick="event.preventDefault(); switchLanguage('ru');">RU</a>
+            </li>
+            </ul>
+        </nav>
+
+            <div class="hero">
+                <div class="hero-left">
+                    <span class="hero-badge">Medicine + Artificial Intelligence</span>
+                    <h1>A <span>smart medical assistant</span> for your health</h1>
+                    <p>
+                        MedAI is a modern platform that allows users to enter symptoms,
+                        upload images and files, receive initial general recommendations,
+                        save information, and communicate conveniently through an AI assistant.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="login-eng.html" class="btn btn-primary">Get Started</a>
+                        <a href="ai-eng.html" class="btn btn-outline">Chat with AI</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-card">
+                            <strong>24/7</strong>
+                            <span>Digital Support</span>
+                        </div>
+                        <div class="stat-card">
+                            <strong>Smart</strong>
+                            <span>Symptom Analysis</span>
+                        </div>
+                        <div class="stat-card">
+                            <strong>Fast</strong>
+                            <span>Fast Interface</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-card">
+                    <div class="status-box">
+                        <strong>Status:</strong> The platform is running in test mode.
+                    </div>
+
+                    <h3>Website Features</h3>
+                    <ul>
+                        <li>✅ Enter symptoms</li>
+                        <li>✅ Upload images and files</li>
+                        <li>✅ Get initial recommendations</li>
+                        <li>✅ AI assistant window</li>
+                        <li>✅ Useful medical articles</li>
+                        <li>✅ Doctor contact form</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <p class="section-text">
+                Have questions? Send us a message and we will respond soon.
+            </p>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-info-item">
+                        <strong>Email:</strong> support@medai.uz
+                    </div>
+                    <div class="contact-info-item">
+                        <strong>Phone:</strong> +998 90 123 45 67
+                    </div>
+                    <div class="contact-info-item">
+                        <strong>Address:</strong> Termiz, Uzbekistan
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Message</h3>
+                    <input type="text" id="contactName" placeholder="Your name" />
+                    <input type="email" id="contactEmail" placeholder="Your email" />
+                    <textarea id="contactMessage" placeholder="Your message..."></textarea>
+                    <button class="btn btn-primary full-btn" onclick="sendContact()">Send</button>
+                    <div id="contactResult" class="contact-result"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 MedAI. All rights reserved.</p>
+        </div>
+    </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

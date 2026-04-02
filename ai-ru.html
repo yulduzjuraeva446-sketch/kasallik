@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI | Умный медицинский помощник</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header id="home" class="header-hero">
+        <div class="container">
+            <nav>
+                <a href="index-ru.html" class="logo"><img src="img/logo.jpg" alt="MedAI"></a>
+
+                <button class="menu-btn" id="menuBtn">☰</button>
+
+                <ul class="nav-links" id="navLinks">
+                <li><a href="login-ru.html">Регистрация</a></li>
+                <li><a href="jamoa-ru.html">Команда</a></li>
+                <li><a href="simptom-ru.html">Симптомы</a></li>
+                <li><a href="ai-ru.html">AI помощник</a></li>
+                <li><a href="index-ru.html#contact">Контакты</a></li>
+                <li class="nav-btns">
+                    <a href="index-ru.html" class="mini-btn active" onclick="event.preventDefault(); switchLanguage('ru');">RU</a>
+                    <a href="index.html" class="mini-btn" onclick="event.preventDefault(); switchLanguage('uz');">UZ</a>
+                    <a href="index-eng.html" class="mini-btn" onclick="event.preventDefault(); switchLanguage('en');">EN</a>
+                </li>
+                </ul>
+            </nav>
+        </div>
+
+        <section id="assistant">
+            <div class="container">
+                <h2 class="section-title">AI помощник</h2>
+                <p class="section-text">
+                    Здесь пользователь может написать текст и отправить изображение.
+                </p>
+
+                <div class="chat-box">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot">Здравствуйте, я MedAI помощник. Чем могу помочь?</div>
+                    </div>
+
+                    <div class="chat-actions">
+                        <input type="text" id="chatInput" placeholder="Введите ваш вопрос..." />
+                        <input type="file" id="chatImageInput" accept="image/*" />
+                        <button class="btn btn-primary" onclick="sendMessage()">Отправить</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </header>
+
+  <script src="script.js"></script>
+</body>
+</html>
